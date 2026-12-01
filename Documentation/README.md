@@ -17,3 +17,10 @@ Configuration Cisco, réalisé sur GNS3 ou packet tracer selon le besoin
 
 - [Routage Statique IPv4](./Cisco/Route_statique_IPv4.md)
 - [Routage Statique IPv6](./Cisco/Route_statique_IPv6.md)
+
+## Linux
+
+### Gestion Stockage
+
+- fdisk - Gestion Partition
+- gdisk - Gestion Partition
