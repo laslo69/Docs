@@ -22,5 +22,4 @@ Configuration Cisco, réalisé sur GNS3 ou packet tracer selon le besoin
 
 ### Gestion Stockage
 
-- fdisk - Gestion Partition
-- gdisk - Gestion Partition
+- [fdisk - Gestion Partition](./Linux/fdisk_gestion-partition.md)
