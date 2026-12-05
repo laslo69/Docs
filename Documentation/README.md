@@ -6,6 +6,8 @@ Documentation sur les concepts des protocoles, Les configurations spécifiques a
 
 ### Routage
 
+- [Table Routage IPv4](./Network/Table_routage_ipv4.md)
+- [Table Routage IPv6](./Network/Table_routage_ipv6.md)
 - [Routage Statique IPv4](./Network/Route_statique_IPv4.md)
 - [Routage Statique IPv6](./Network/Route_statique_IPv6.md)
 
