@@ -4,6 +4,8 @@ Une table de routage est une base de données présente sur un routeur ou un hô
 
 Ces routes peuvent être configurées manuellement (statiquement), être directement connectées ou être apprises dynamiquement à l'aide de protocoles de routage
 
+***
+
 ## Composition table de routage
 
 Exemple d'une table de routage extrait d'un routeur Cisco
@@ -36,6 +38,8 @@ L   FF00::/8 [0/0]
      via Null0, receive
 ```
 
+***
+
 ### Code protocole
 
 Un protocole de routage est une technologie qui permet de, selon l’infrastructure, de choisir par ou un paquet doit transiter.
@@ -64,6 +68,8 @@ O   2001:DB8:ACAD:1::/64 [110/3]
      via FE80::2, GigabitEthernet0/0 ! Route apprise par OSPFv3
 ```
 
+***
+
 ### Prefix
 
 Le préfixe représente,la partie réseau représenté dans l'adresse IPv6
@@ -73,6 +79,8 @@ Le préfixe représente,la partie réseau représenté dans l'adresse IPv6
 2001:DB8:ACAD:1::/64 -> Le préfixe est 2001:db8:acad:1
 ```
 
+***
+
 ### Netmask
 
 Détermine le nombre de bits utilisé pour définir la taille du réseau et le nombre d'adresse IP utilisable sur le segment défini
@@ -81,6 +89,8 @@ Détermine le nombre de bits utilisé pour définir la taille du réseau et le n
 2001:DB8:ACAD:1::/64 -> Masque = /64
 2000:DB8:0:1::2/128 -> Masque = /128
 ```
+
+***
 
 ### Administrative Distance
 
@@ -111,6 +121,8 @@ O   2001:DB8:ACAD:3::/64 [110/2]
      via FE80::2, GigabitEthernet0/0 ! AD de 110
 ```
 
+***
+
 ### Metric
 
 Une métrique est un coût ou poids associé à une route, utilisé par les protocoles de routages dynamique pour choisir le meilleur chemin parmis plusieurs routes avec la même distance administratives.
@@ -122,6 +134,8 @@ C   2000:DB8:0:1::/64 [0/0]
 O   2001:DB8:ACAD:3::/64 [110/2]
      via FE80::2, GigabitEthernet0/0 ! métrique égale à 110
 ```
+
+***
 
 ### Next-Hop
 
@@ -135,6 +149,8 @@ Le routeur utilise cette information pour déterminer l'interface de sortie et t
 O   2001:DB8:ACAD:1::/64 [110/3]
      via FE80::2, GigabitEthernet0/0
 ```
+
+***
 
 ### Gateway of Last Resort
 
@@ -153,6 +169,8 @@ via ::, Serial3/0
 - ::0/0 représente la route par défaut
 - via ::, Serial2/0 est l’interface de sortie du routeur pour la route par défaut
 
+***
+
 ## Decision routage
 
 Lorsqu’un routeur reçoit un paquet, il doit décider par quelle interface l’envoyer pour atteindre la destination. Ce processus se déroule en étapes dans l'ordre suivant:
@@ -160,6 +178,8 @@ Lorsqu’un routeur reçoit un paquet, il doit décider par quelle interface l�
 1) Longest Prefix Match :  Trouve la route la plus spécifique, en prenant celle avec le masque réseau le plus long. 
 2) Administrative Distance : Choisis entre plusieurs routes vers la même destination, la route avec la distance administrative la plus faible est sélectionné.
 3) Routing Protocol Metric : Sélectionner le meilleur chemin parmi les routes avec la même distance administrative, la métrique la plus basse est sélectionné. Si plusieurs routes ont la même distance administrative et métrique, le trafic est réparti. (ECMP – Equal Cost Multi-Path )
+
+***
 
 ### Longest prefix match
 
@@ -178,6 +198,8 @@ Exemple : Un paquet destiné à 2001:db8:1:12/64 peut correspondre à deux route
 
 Le routeur choisira 2001:db8:1:2::/64 car son masque est plus long, donc plus spécifique
 
+***
+
 ### Administrative distance
 
 Si plusieurs routes correspondent exactement à la même destination (même préfixe), le routeur utilise la distance administrative (AD) pour choisir.
@@ -194,6 +216,8 @@ R   2001:DB8:ACAD:1::/64 [120/3]
 ```
 
 La route OSPF sera sélectionné car, son AD est la plus basse, 110 < 120
+
+***
 
 ### Routing protocol metric
 
@@ -216,6 +240,8 @@ O   2001:DB8:ACAD:1::/64 [110/2]
 ```
 
 Les deux routes ont la même AD (110), 2001:DB8:ACAD:1::/64 [110/2] via FE80::2, GigabitEthernet0/1 est choisie car sa métrique (2) est plus basse que l'autre
+
+***
 
 ## Route appris dynamiquement
 
