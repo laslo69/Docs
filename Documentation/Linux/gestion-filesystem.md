@@ -63,12 +63,31 @@ Pour démonter un système de fichiers, utilisez la commande `umount` suivie du 
 
 Il faut bien vérifier que, tous les fichiers du filesystem à démonter ne sont plus ouvert ou un processus ne travail pas sur le filesystem en question, dans le cas contraire un message d'erreur survient et le démontage ne se fait pas
 
-
-
 ```bash
 umount /dev/sdb1
 umount /mnt/HDD1
 ```
+
+Lors du démontage d’un système de fichiers, vous pouvez rencontrer un message d’erreur indiquant que la "cible est occupée" (`target is busy`)
+
+Cette erreur se produit lorsque des fichiers sont encore ouverts sur le système de fichiers. Cependant, il n’est pas toujours évident de savoir où se trouvent ces fichiers ouverts, ni ce qui est en train d’accéder au système de fichiers
+
+Dans ce cas, vous pouvez utiliser la commande `lsof` suivie du nom du périphérique contenant le système de fichiers pour obtenir une liste des processus qui y accèdent ainsi que des fichiers ouverts
+
+```bash
+umount /dev/sdb1
+umount: /media/carol/External_Drive: target is busy.
+
+lsof /dev/sdb1
+COMMAND  PID   USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+evince  3135 carol   16r   REG   8,17 21881768 5195 /media/carol/External_Drive/Documents/E-Books/MagPi40.pdf
+```
+
+- `COMMAND` est le nom de l’exécutable qui a ouvert le fichier
+- `PID` le numéro du processus
+- `NAME` est le nom du fichier ouvert
+
+Dans l’exemple ci-dessus, le fichier `MagPi40.pdf` est ouvert par le programme `evince` (un visualiseur PDF). Si nous fermons le programme, nous pourrons alors démonter le système de fichiers
 
 ***
 
