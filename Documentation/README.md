@@ -24,11 +24,14 @@ Configuration Cisco, réalisé sur GNS3 ou packet tracer selon le besoin, utilis
 - [Routage Statique IPv4](./Cisco/Route_statique_IPv4.md)
 - [Routage Statique IPv6](./Cisco/Route_statique_IPv6.md)
 
-### FHRP
-
 ***
 
 ## Linux
+
+### Permissions
+
+- [Permissions Standard](./Linux/permissions_standard.md)
+- [Permissions Etendue](./Linux/permissions_etendue.md)
 
 ### Gestion Stockage
 
