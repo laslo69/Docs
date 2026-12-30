@@ -7,7 +7,7 @@ APT n’est pas un "remplacement" de `dpkg`, il faut l’imaginer comme un "fron
 
 note : Les commandes `apt-get` et `apt` ont le même effet
 
-## Actualiser les dépots
+## Actualiser index des paquets
 
 Avant d’installer ou de mettre à jour un logiciel avec APT, il est recommandé d’actualiser l’index des paquets afin de récupérer les informations sur les nouveaux paquets et les paquets mis à jour
 
@@ -106,7 +106,7 @@ Summary:
 
 Sachez que lors de l’installation ou de la suppression de paquets, APT va effectuer une résolution automatique des dépendances
 
-Cela signifie que tout paquet supplémentaire requis par le paquet que vous installez sera également installé, et que les paquets qui dépendent du paquet que vous supprimez seront également supprimés. APT va toujours afficher ce qui va être installé ou supprimé avant de vous demander si vous voulez continuer
+Lors de l'installation, APT identifie et installe automatiquement les dépendances nécessaires au fonctionnement du paquet. Lors de la suppression, APT vérifie les dépendances des autres paquets et peut proposer de supprimer également ceux qui ne peuvent plus fonctionner sans le paquet concerné
 
 Notez que lorsqu’un paquet est retiré, les fichiers de configuration correspondants sont laissés en place sur le système. Pour supprimer le paquet _et_ tout fichier de configuration, utilisez le paramètre `purge` au lieu de `remove` ou le paramètre `remove` avec l’option `--purge
 
@@ -154,7 +154,9 @@ python3-ppmd/stable 0.5.0-4 amd64
   PPMd compression/decompression library
 ```
 
-Dans l’exemple ci-dessus, l’entrée `liblzma5 - XZ-format compression library` ne semble pas correspondre au motif recherché. Cependant, si nous affichons les informations complètes avec la description pour le paquet en invoquant le paramètre `show`, nous retrouvons la chaîne de caractères recherchée. `apt show` ou `apt-cache show`
+Dans l'exemple ci-dessus, le paquet `liblzma5` ne semble pas correspondre directement à notre recherche. Cependant, sa description contient une référence au format utilisé par 7-Zip, APT retourne donc également ce paquet dans les résultats
+
+Cependant, si nous affichons les informations complètes avec la description pour le paquet en invoquant le paramètre `show`, nous retrouvons la chaîne de caractères recherchée. `apt show` ou `apt-cache show`
 
 ```bash
 apt show liblzma5
@@ -189,11 +191,36 @@ Il est possible d’avoir des "dépendances cassées" sur un système. Cela sign
 
 Cela peut se produire suite à une erreur APT ou à cause d’un paquet installé manuellement
 
-Cette opération vise à réparer  les paquets cassés en installant les dépendances manquantes, afin de s’assurer que tous les paquets soient à nouveau cohérents.
+Cette option demande à APT de tenter de corriger les problèmes de dépendances présents sur le système, notamment en installant les dépendances manquantes ou en proposant les modifications nécessaires pour retrouver un état cohérent
 
 ```bash
 apt-get install -f
 ou
 apt install -f
+ou
+apt --fix-broken install
 ```
 
+## Ajout dépot
+
+La deuxième méthode est recommandé pour, l'ajout de dépot autre que ceux fournis par l'organisation derrière la prise en charge de la distribution linux utilisé.
+
+Pour ajouter un nouveau dépôt pour obtenir des paquets, vous pouvez simplement ajouter la ligne correspondante (généralement fournie par le mainteneur du dépôt) à la fin de `sources.list`, enregistrer le fichier et recharger l’index du paquet avec `apt-get update`. Une fois que c’est fait, les paquets du nouveau dépôt seront disponibles à l’installation
+
+Le répertoire `/etc/apt/sources.list.d` vous permet d’ajouter des fichiers avec des dépôts supplémentaires exploitables par APT, et sans modifier le fichier principal `/etc/apt/sources.list`. Il s’agit là de simples fichiers texte avec la même syntaxe que celle décrite ci-dessus et l’extension de fichier `.list`
+
+ajout de : `/etc/apt/sources.list.d/buster-backports.list`
+
+```bash
+deb http://deb.debian.org/debian buster-backports main contrib non-free
+deb-src http://deb.debian.org/debian buster-backports main contrib non-free
+```
+
+La syntaxe comprend le type d’archive, l’URL, la distribution et un où plusieurs composants
+
+Sur Debian, les principaux composants sont :
+- `main` : contient les paquets conformes aux principes du logiciel libre selon Debian (DFSG pour _Debian Free Software Guidelines_), qui ne dépendent pas de logiciels extérieurs à ce domaine pour fonctionner. Les paquets inclus ici sont considérés comme faisant partie de la distribution Debian
+- `contrib` : contient les paquets conformes aux DFSG, mais qui dépendent d’autres paquets qui ne sont pas dans `main`.
+- `non-free` : contient les paquets qui ne sont pas conformes aux DFSG
+- `security` : contient les mises à jour de sécurité
+- `backports` : contient des versions plus récentes de paquets qui sont dans `main`. Le cycle de développement des versions stables de Debian est assez long (environ deux ans), et cela permet aux utilisateurs d’obtenir les paquets les plus récents sans avoir à modifier le dépôt principal `main`

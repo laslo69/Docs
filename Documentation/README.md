@@ -28,6 +28,11 @@ Configuration Cisco, réalisé sur GNS3 ou packet tracer selon le besoin, utilis
 
 ## Linux
 
+## Gestionnaire Paquet
+
+- [Gestion paquet - DPKG](./Linux/DPKG.md)
+- [Gestion paquet - APT](./Linux/APT.md)
+
 ### Permissions
 
 - [Permissions Standard](./Linux/permissions_standard.md)
