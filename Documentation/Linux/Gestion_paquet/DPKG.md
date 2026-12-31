@@ -1,3 +1,4 @@
+# Linux - DPKG
 
 L’outil _Debian Package_ (`dpkg`) est l’utilitaire de base pour installer, configurer, maintenir et supprimer des paquets logiciels sur les systèmes basés sur Debian. L’opération la plus simple consiste à installer un paquet `.deb`
 

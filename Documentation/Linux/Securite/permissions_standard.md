@@ -1,4 +1,4 @@
-# Permissions standard
+# Linux - Permissions standard
 
 Linux étant un système multi-utilisateurs, il doit disposer d'un mécanisme permettant de contrôler l'accès aux fichiers et répertoires
 

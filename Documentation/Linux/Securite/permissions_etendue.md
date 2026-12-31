@@ -1,4 +1,4 @@
-# Droits etendus
+# Linux - Droits etendus
 
 En dehors des droits de lecture, d’écriture et d’exécution pour l’utilisateur, le groupe et les autres
 

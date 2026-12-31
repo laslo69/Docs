@@ -1,4 +1,4 @@
-# Fdisk - Gestion partition
+# Linux - Gestion partition fdisk
 
 L’outil standard pour gérer les partitions sous Linux est `fdisk`, qui permet la gestion de disque MBR mais gère aussi les disques GPT
 
